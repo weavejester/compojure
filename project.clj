@@ -6,6 +6,7 @@
   :dependencies [[org.clojure/clojure "1.9.0"]
                  [org.clojure/tools.macro "0.2.2"]
                  [clout "2.2.1"]
+                 [instaparse "1.5.2"]
                  [dev.weavejester/medley "1.10.0"]
                  [ring/ring-core "1.15.6"]
                  [ring/ring-codec "1.3.0"]]

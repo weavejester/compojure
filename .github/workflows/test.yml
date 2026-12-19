@@ -27,3 +27,24 @@ jobs:
 
       - name: Run tests
         run: lein test-all
+
+  test-bb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install babashka
+        uses: DeLaGuardo/setup-clojure@13.4
+        with:
+          bb: latest
+
+      - name: Cache clojure dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: cljdeps-bb-${{ hashFiles('bb.edn') }}
+          restore-keys: cljdeps-bb-
+
+      - name: Run tests
+        run: bb test:bb

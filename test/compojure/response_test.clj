@@ -14,7 +14,8 @@
 (defmethod handler-multi :default [request]
   expected-response)
 
-(deftest render-test
+;; Skipped in bb until 1.13.233, which can call getEntry on the JarFile of a jar: URL
+(deftest ^:bb-skip render-test
   (testing "with nil"
     (is (nil? (response/render nil {}))))
 
